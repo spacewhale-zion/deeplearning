@@ -3,6 +3,7 @@ __pycache__/
 *.py[cod]
 *$py.class
 *.pyo
+.cph
 
 # Virtual environments
 .venv/
