@@ -5,10 +5,11 @@ NeuralVision is a small MNIST study project. It loads the MNIST dataset, prepare
 ## Project layout
 
 - `models/` contains the perceptron implementations and dataset preparation functions.
-- `utils/` contains MNIST loaders and evaluation/plotting helpers.
+- `utils/` contains the MNIST loader and evaluation helpers.
 - `experiments/` contains dataset exploration and perceptron experiment scripts.
+- `evaluation/` contains model evaluation code.
 - `tests/` contains model persistence checks.
-- `all_experiment_results.csv` contains the current perceptron experiment results.
+- `results/` contains the current perceptron experiment results.
 
 ## Setup
 
@@ -28,7 +29,7 @@ Run the dataset verification and exploration scripts from this directory:
 
 ```powershell
 python verify_dataset.py
-python experiments/explore_dataset.py
+python -m experiments.explore_dataset
 ```
 
 Run the multiclass perceptron experiments with:
@@ -37,7 +38,7 @@ Run the multiclass perceptron experiments with:
 python experiments/perceptron/experiments.py
 ```
 
-That script trains several configurations and writes `all_experiment_results.csv` in the current directory, replacing the existing file. Details are in [`experiments/perceptron/README.md`](experiments/perceptron/README.md).
+That script trains several configurations and writes `results/all_experiment_results.csv`, replacing the existing file. Details are in [`experiments/perceptron/README.md`](experiments/perceptron/README.md).
 
 ## Tests
 

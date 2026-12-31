@@ -287,7 +287,7 @@ class MultiClassPerceptron:
 if __name__ == "__main__":
     from experiments.perceptron.experiments import get_best_experiment
 
-    results_path = Path(__file__).resolve().parent.parent / "all_experiment_results.csv"
+    results_path = Path(__file__).resolve().parent.parent / "results" / "all_experiment_results.csv"
     if not results_path.exists():
         raise FileNotFoundError(
             f"Experiment results not found at '{results_path}'. Run experiments.py first."

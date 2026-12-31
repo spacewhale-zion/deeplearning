@@ -236,5 +236,5 @@ if __name__ == "__main__":
     for key, value in best_experiment.items():
         print(f"{key}: {value}")
     # TODO 8: Save results as CSV
-    save_experiment_results(all_results, "all_experiment_results.csv")
+    save_experiment_results(all_results, "results/all_experiment_results.csv")
     

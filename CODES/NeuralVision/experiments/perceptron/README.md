@@ -8,4 +8,4 @@ Run it from the NeuralVision directory:
 python experiments/perceptron/experiments.py
 ```
 
-The script prints the configuration with the highest validation accuracy and writes the complete results to `all_experiment_results.csv` in the current working directory. Each row records the configuration, training accuracy, validation accuracy, and elapsed training time. Running the script again replaces that CSV.
+The script prints the configuration with the highest validation accuracy and writes the complete results to `results/all_experiment_results.csv`. Each row records the configuration, training accuracy, validation accuracy, and elapsed training time. Running the script again replaces that CSV.
