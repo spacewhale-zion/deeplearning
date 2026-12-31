@@ -181,3 +181,34 @@ def plot_confusion_matrix(matrix: np.ndarray) -> None:
     plt.tight_layout()
     plt.show()
     
+    
+def plot_training_history(history: dict) -> None:
+    """
+    Plots the training history of accuracy and errors over epochs.
+
+    Args:
+        history (dict): A dictionary containing 'accuracy' and 'errors'
+    """
+    
+    epoch= range(1,len(history["accuracy"])+1)
+    fig,axes=plt.subplots(1,2,figsize=(12,5))
+    
+    axes[0].plot(epoch,history["accuracy"],marker="o",color="green",label="Training Accuracy")
+    axes[0].set_title("Training Accuracy over Epochs")
+    axes[0].set_xlabel("Epochs")
+    axes[0].set_ylabel("Accuracy")
+    axes[0].grid(True,alpha=0.3)
+    axes[0].legend()
+    
+    axes[1].plot(epoch,history["errors"],marker="o",color="red",label="Training Errors")
+    
+    axes[1].set_title("Training Errors over Epochs")
+    axes[1].set_xlabel("Epochs")
+    axes[1].set_ylabel("Errors")
+    axes[1].grid(True,alpha=0.3)
+    axes[1].legend()
+    
+    plt.tight_layout()
+    plt.show()
+    
+    

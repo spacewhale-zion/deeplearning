@@ -81,3 +81,8 @@ Desktop.ini
 *.temp
 *.bak
 *.orig
+
+# Keep NeuralVision's model implementation in Git while ignoring generated model artifacts.
+!CODES/NeuralVision/models/
+CODES/NeuralVision/models/*
+!CODES/NeuralVision/models/perceptron.py
