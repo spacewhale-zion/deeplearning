@@ -1,0 +1,66 @@
+import numpy as np
+
+
+def build_skipgram_pairs(token_ids, window_size):
+    pairs = []
+
+    for center_position, center_id in enumerate(token_ids):
+        start = max(0, center_position - window_size)
+        stop = min(len(token_ids), center_position + window_size + 1)
+
+        for context_position in range(start, stop):
+            if context_position != center_position:
+                pairs.append((center_id, token_ids[context_position]))
+
+    return pairs
+
+
+tokens = "students study machine learning daily".split()
+vocab = list(dict.fromkeys(tokens))
+word_to_id = {word: index for index, word in enumerate(vocab)}
+
+token_ids = [word_to_id[word] for word in tokens]
+pairs = build_skipgram_pairs(token_ids, window_size=2)
+
+rng = np.random.default_rng(42)
+vocab_size = len(vocab)
+embedding_dim = 2
+learning_rate = 0.1
+
+W_in = rng.normal(0, 0.1, size=(vocab_size, embedding_dim))
+W_out = rng.normal(0, 0.1, size=(vocab_size, embedding_dim))
+
+for epoch in range(100):
+    total_loss = 0.0
+
+    for pair_index in rng.permutation(len(pairs)):
+        center_id, target_id = pairs[pair_index]
+        center_vector = W_in[center_id]
+
+        # Forward pass
+        logits = W_out @ center_vector
+        shifted_logits = logits - logits.max()
+        exp_logits = np.exp(shifted_logits)
+        normalizer = exp_logits.sum()
+        probabilities = exp_logits / normalizer
+
+        # Cross-entropy computed directly from the shifted logits
+        total_loss += np.log(normalizer) - shifted_logits[target_id]
+
+        # Softmax + cross-entropy gradient
+        grad_logits = probabilities.copy()
+        grad_logits[target_id] -= 1.0
+
+        # Compute both gradients before changing either matrix
+        grad_center = W_out.T @ grad_logits
+        grad_output = np.outer(grad_logits, center_vector)
+
+        W_in[center_id] -= learning_rate * grad_center
+        W_out -= learning_rate * grad_output
+
+    if epoch in (0, 24, 49, 99):
+        print(f"Epoch {epoch + 1:3d} | mean loss: {total_loss / len(pairs):.4f}")
+
+print("Training pairs:", len(pairs))  # 14
+print("Embedding shape:", W_in.shape)  # (5, 2)
+print("Embedding for 'machine':", W_in[word_to_id["machine"]])

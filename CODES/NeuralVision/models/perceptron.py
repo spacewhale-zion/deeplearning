@@ -1,12 +1,6 @@
-import csv
-import sys
 from pathlib import Path
-
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-
 import numpy as np
-from utils.evaluation import confusion_matrix, classification_metrics,plot_confusion_matrix,classification_report,plot_training_history
-from utils.dataset import train_loader, validation_loader, test_loader
+
 
 def prepare_binary_dataset(loader,class_a=0,class_b=1):
     if class_a == class_b:
@@ -278,58 +272,8 @@ class MultiClassPerceptron:
 
         return model
 
-              
-  
-     
 
-    
-    
 if __name__ == "__main__":
-    from experiments.perceptron.experiments import get_best_experiment
-
-    results_path = Path(__file__).resolve().parent.parent / "results" / "all_experiment_results.csv"
-    if not results_path.exists():
-        raise FileNotFoundError(
-            f"Experiment results not found at '{results_path}'. Run experiments.py first."
-        )
-
-    with results_path.open("r", encoding="utf-8") as f:
-        all_results = [
-            {
-                "learning_rate": float(row["learning_rate"]),
-                "epochs": int(row["epochs"]),
-                "shuffle": row["shuffle"].strip().lower() == "true",
-                "initialization": row["initialization"],
-                "random_state": int(row["random_state"]),
-                "train_accuracy": float(row["train_accuracy"]),
-                "val_accuracy": float(row["val_accuracy"]),
-                "training_time": float(row["training_time"]),
-            }
-            for row in csv.DictReader(f)
-        ]
-
-    X_train, y_train = prepare_multiclass_dataset(train_loader)
-    best_config = get_best_experiment(all_results)
-
-    model = MultiClassPerceptron(
-    input_size=X_train.shape[1],
-    num_classes=10,
-    learning_rate=best_config["learning_rate"],
-    initialization=best_config["initialization"],
-    random_state=best_config["random_state"]
-)
-
-    model.fit(
-    X_train,
-    y_train,
-    epochs=best_config["epochs"],
-    shuffle=best_config["shuffle"],
-    random_state=best_config["random_state"]
-)
-
-    model.save("checkpoints/perceptron.npz")
-    
-    
-    
-    
-    
+    # Example usage
+    perceptron = MultiClassPerceptron(input_size=784, num_classes=10, learning_rate=0.01)
+    print("MultiClassPerceptron initialized.")
